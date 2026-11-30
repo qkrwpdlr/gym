@@ -26,6 +26,8 @@ export const DEFAULT_ACCENT = '#ff2d2d'
 export const PROGRAM_KEY = V4 + 'program'
 export const PROGRAM_ARCHIVE_KEY = V4 + 'program-archive'
 export const RECOVERY_KEY = V4 + 'recovery'
+const PERSONAL_ROUTINE_ID = 'routine:powerbuilding-2026-11-30'
+const PERSONAL_ROUTINE_MIGRATION_KEY = V4 + 'routine-powerbuilding-2026-11-30'
 
 export const MIGRATED_KEY = V4 + 'migrated'
 // 지금은 없어진 기능(코치 서버 설정, iOS 로그인, AI 전송 동의, 온보딩)이 남긴 키. 앱이 뜰 때 지운다.
@@ -37,6 +39,7 @@ const TEMPLATE_PROGRAM_NAMES = new Set(['초보 전신 주 3회', '상하체 분
 export const DEVICE_ONLY_KEYS: ReadonlySet<string> = new Set([
   TIMER_KEY,
   MIGRATED_KEY,
+  PERSONAL_ROUTINE_MIGRATION_KEY,
   ...LEGACY_KEYS,
 ])
 export const RPE_VALUES = [6, 7, 7.5, 8, 8.5, 9, 9.5, 10]
@@ -50,8 +53,12 @@ export function migrateV3() {
   LEGACY_KEYS.forEach((k) => localStorage.removeItem(k))
   const p = activeProgram()
   if (p && TEMPLATE_PROGRAM_NAMES.has(p.name)) clearProgram()
-  // 회복 루틴은 한 번만 자동으로 건다. 끝내면 ended가 남아 다시 걸리지 않는다.
-  if (localStorage.getItem(RECOVERY_KEY) === null) startRecovery()
+  // 이 배포에서 한 번만 햄스트링 회복을 종료한다. 이후에는 설정에서 다시 켤 수 있다.
+  if (!localStorage.getItem(PERSONAL_ROUTINE_MIGRATION_KEY)) {
+    if (activeRecovery()) endRecovery()
+    localStorage.removeItem(TIMER_KEY)
+    localStorage.setItem(PERSONAL_ROUTINE_MIGRATION_KEY, '1')
+  }
   if (localStorage.getItem(MIGRATED_KEY)) return
   try {
     days.forEach((d) => localStorage.removeItem('gym-v3-' + d + '-checks'))
@@ -224,7 +231,7 @@ function newLog(slot: number): SessionLog {
   return {
     schemaVersion: 1,
     date: todayStr(),
-    programId: rec ? recoveryLogId(rec.state) : p ? p.id ?? null : null,
+    programId: rec ? recoveryLogId(rec.state) : p ? p.id ?? null : PERSONAL_ROUTINE_ID,
     week: p ? currentWeek(p) : null,
     daySlot: slot,
     dayTitle: day.title,
@@ -238,10 +245,22 @@ function newLog(slot: number): SessionLog {
   }
 }
 
+// 앱은 날짜당 한 세션을 저장한다. 루틴이 바뀐 날에는 좌표가 다른 기존 기록을 보호한다.
+function sharesRoutineWithToday(log: SessionLog): boolean {
+  const usePersonalRoutine = !activeRecovery() && !activeProgram()
+  return (log.programId === PERSONAL_ROUTINE_ID) === usePersonalRoutine
+}
+
+export function hasPreviousRoutineLogToday(): boolean {
+  const log = loadLogByDate(todayStr())
+  return !!log && !sharesRoutineWithToday(log)
+}
+
 // 오늘 로그 보장. 다른 day 세션이 진행 중이면 confirm 후 교체. 취소 시 null.
 // 새 로그는 저장하지 않고 반환만 한다 — 실제 저장은 첫 기록(recordSet/메모) 시점.
 export function ensureTodayLog(slot: number): SessionLog | null {
   const log = loadLogByDate(todayStr())
+  if (log && !sharesRoutineWithToday(log)) return null
   if (log && log.daySlot === slot) return log
   if (log) {
     if (
@@ -319,7 +338,7 @@ export function isLogComplete(log: SessionLog | null): boolean {
 
 export function todayLogFor(slot: number): SessionLog | null {
   const log = loadLogByDate(todayStr())
-  return log && log.daySlot === slot ? log : null
+  return log && log.daySlot === slot && sharesRoutineWithToday(log) ? log : null
 }
 
 // 이번 주(월~일)에 세션 로그가 있는 slot 집합
@@ -365,7 +384,9 @@ const isRecoveryLog = (l: SessionLog) => !!l.programId && l.programId.startsWith
 /// 지금 쓰는 루틴(회복 단계 또는 일반 루틴)에서 남긴 기록인지.
 function inCurrentContext(l: SessionLog): boolean {
   const rec = activeRecovery()
-  return rec ? l.programId === recoveryLogId(rec.state) : !isRecoveryLog(l)
+  if (rec) return l.programId === recoveryLogId(rec.state)
+  const p = activeProgram()
+  return l.programId === (p ? p.id ?? null : PERSONAL_ROUTINE_ID)
 }
 
 export function startRecovery() {
@@ -748,6 +769,7 @@ export function loadOverride(date: string): Override | null {
 }
 
 export function todayOverrideFor(slot: number): Override | null {
+  if (!activeRecovery() && !activeProgram() && !todayLogFor(slot)) return null
   const o = loadOverride(todayStr())
   return o && !o.revoked && o.daySlot === slot ? o : null
 }
@@ -827,7 +849,7 @@ export function parseRoute(): Route {
 // 기본 day: ⓪오늘 진행 중 세션 → ①오늘 요일에 스케줄된 day → ②이번 주 첫 미수행 → ③slot 1
 export function defaultSlot(): number {
   const log = loadLogByDate(todayStr())
-  if (log && log.daySlot >= 1 && log.daySlot <= dayCount()) return log.daySlot
+  if (log && log.daySlot >= 1 && log.daySlot <= dayCount() && sharesRoutineWithToday(log)) return log.daySlot
   if (activeRecovery()) return recoveryDefaultSlot()
   const wd = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][new Date().getDay()]
   const idx = dayDefs().findIndex((d) => (d.day || '').toUpperCase() === wd)

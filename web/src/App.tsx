@@ -46,6 +46,7 @@ import {
   fmtNum,
   frequencyText,
   getEntry,
+  hasPreviousRoutineLogToday,
   isLogComplete,
   loadLogByDate,
   logDoneCount,
@@ -499,6 +500,15 @@ function App() {
   /// storage의 ensureTodayLog는 같은 상황에서 브라우저 confirm()을 띄우는데, 여기서 먼저 정리하므로 그 창은 뜨지 않는다.
   const withDaySwitch = useCallback(
     (slot: number, then: () => void) => {
+      if (hasPreviousRoutineLogToday()) {
+        void askConfirm({
+          title: '오늘의 기존 운동 기록을 보존했어요',
+          body: '기록 탭에서 확인할 수 있어요. 새 루틴은 내일부터 기록할 수 있어요.',
+          confirmLabel: '확인',
+          notice: true,
+        })
+        return
+      }
       const log = loadLogByDate(todayStr())
       if (!log || log.daySlot === slot) {
         then()
@@ -510,7 +520,7 @@ function App() {
         confirmLabel: '바꾸기',
         destructive: true,
       }).then((ok) => {
-        if (!ok) return
+        if (!ok || hasPreviousRoutineLogToday()) return
         const cur = loadLogByDate(todayStr())
         if (cur && cur.daySlot !== slot) deleteLog(cur.date)
         // 지운 기록을 따라가던 세션(미니 바·'지금' 표시)은 함께 끝낸다. 휴식이 막 끝나 예약된
@@ -608,6 +618,10 @@ function App() {
   )
 
   const onMemo = useCallback((slot: number) => {
+    if (hasPreviousRoutineLogToday()) {
+      navigate('#/log/' + todayStr())
+      return
+    }
     setMemo((m) => ({ open: true, key: m.key + 1, slot }))
   }, [])
 
@@ -615,6 +629,10 @@ function App() {
 
   const onMemoSave = useCallback(
     (text: string) => {
+      if (hasPreviousRoutineLogToday()) {
+        closeMemo()
+        return
+      }
       const existing = loadLogByDate(todayStr())
       const l = existing || ensureTodayLog(memo.slot)
       closeMemo()
@@ -846,7 +864,7 @@ function App() {
         return
       }
       const endTime = data.restEndTime ?? 0
-      if (typeof data.slot !== 'number') return
+      if (typeof data.slot !== 'number' || !Number.isInteger(data.slot) || data.slot < 1 || data.slot > dayDefs().length) return
       const flatSets = buildFlatSets(dayFor(data.slot))
       const at = flatSets.findIndex((f) => f.sIdx === data.sIdx && f.setIdx === data.setIdx)
       if (at < 0) return
@@ -1290,7 +1308,14 @@ function TodayView({
 
   // 시작 버튼은 지금 상태에서 누르면 일어날 일을 말한다.
   let start: { main: string; sub: string; cls: string; onClick: () => void }
-  if (complete) {
+  if (hasPreviousRoutineLogToday()) {
+    start = {
+      main: '오늘 운동 기록 보기',
+      sub: '새 루틴은 내일부터 기록할 수 있어요',
+      cls: '',
+      onClick: () => navigate('#/log/' + todayStr()),
+    }
+  } else if (complete) {
     start = { main: '오늘 운동 완료', sub: '기록 보기', cls: 'done', onClick: () => navigate('#/log/' + todayStr()) }
   } else if (sessionActive || doneSets > 0) {
     start = { main: '이어서 하기', sub: `${doneSets}/${totalSets}세트 완료`, cls: '', onClick: () => onStartFocus(slot) }
@@ -2071,7 +2096,7 @@ function SettingsView({ onClearProgram, onRecoveryStart, onRecoveryEnd, onImport
         </div>
       ) : (
         <div className="program-card">
-          <div className="pc-name">기본 루틴</div>
+          <div className="pc-name">스트랭스 + 근비대</div>
           <div className="pc-meta">{frequencyText(Object.values(ROUTINE))} 분할 · 진행 중인 블록 없음</div>
         </div>
       )}
