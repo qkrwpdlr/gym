@@ -87,92 +87,95 @@
   "day2": {
     "title": "UPPER HYPER",
     "day": "TUE",
-    "tag": "상체 근비대",
+    "tag": "UPPER · 상체 비대",
     "color": "#3da5ff",
     "sections": [
       {
-        "title": "시티드 숄더프레스",
-        "meta": "RPE 7–8 · 등받이 사용 · 스탠딩 OHP 중량을 적용하지 않기",
-        "rest": 120,
+        "title": "OHP",
+        "meta": "메인 프레스 · 폼 유지",
+        "rest": 180,
         "sets": [
-          { "label": "S1", "name": "시티드 숄더프레스", "weight": "", "unit": "kg", "reps": "6–8" },
-          { "label": "S2", "name": "시티드 숄더프레스", "weight": "", "unit": "kg", "reps": "6–8" },
-          { "label": "S3", "name": "시티드 숄더프레스", "weight": "", "unit": "kg", "reps": "6–8" },
-          { "label": "S4", "name": "시티드 숄더프레스", "weight": "", "unit": "kg", "reps": "6–8" }
+          { "label": "W1", "name": "OHP 워밍업", "weight": "BAR", "unit": "kg", "reps": "10" },
+          { "label": "W2", "name": "OHP 워밍업", "weight": "50", "unit": "kg", "reps": "5" },
+          { "label": "W3", "name": "OHP 워밍업", "weight": "60", "unit": "kg", "reps": "3" },
+          { "label": "M1", "name": "OHP", "weight": "75", "unit": "kg", "reps": "6" },
+          { "label": "M2", "name": "OHP", "weight": "75", "unit": "kg", "reps": "6" },
+          { "label": "M3", "name": "OHP", "weight": "75", "unit": "kg", "reps": "6" },
+          { "label": "M4", "name": "OHP", "weight": "75", "unit": "kg", "reps": "6" }
         ]
       },
       {
-        "title": "랫풀다운",
-        "meta": "풀업으로 대체 가능 · 발가락 부담 없이 오르내릴 수 있을 때",
+        "title": "풀업",
+        "meta": "컨트롤된 풀 ROM",
         "rest": 120,
         "sets": [
-          { "label": "S1", "name": "랫풀다운", "weight": "", "unit": "kg", "reps": "8–12" },
-          { "label": "S2", "name": "랫풀다운", "weight": "", "unit": "kg", "reps": "8–12" },
-          { "label": "S3", "name": "랫풀다운", "weight": "", "unit": "kg", "reps": "8–12" },
-          { "label": "S4", "name": "랫풀다운", "weight": "", "unit": "kg", "reps": "8–12" }
+          { "label": "PU1", "name": "풀업", "weight": "BW", "unit": "", "reps": "10–12" },
+          { "label": "PU2", "name": "풀업", "weight": "BW", "unit": "", "reps": "10–12" },
+          { "label": "PU3", "name": "풀업", "weight": "BW", "unit": "", "reps": "10–12" },
+          { "label": "PU4", "name": "풀업", "weight": "BW", "unit": "", "reps": "10–12" }
         ]
       },
       {
         "title": "인클라인 벤치",
-        "meta": "75kg부터 · 4세트 모두 RPE 8 이내로 가능하면 80kg",
+        "meta": "상부 가슴",
         "rest": 120,
         "sets": [
-          { "label": "S1", "name": "인클라인 벤치", "weight": "75", "unit": "kg", "reps": "8" },
-          { "label": "S2", "name": "인클라인 벤치", "weight": "75", "unit": "kg", "reps": "8" },
-          { "label": "S3", "name": "인클라인 벤치", "weight": "75", "unit": "kg", "reps": "8" },
-          { "label": "S4", "name": "인클라인 벤치", "weight": "75", "unit": "kg", "reps": "8" }
+          { "label": "I1", "name": "인클라인 벤치", "weight": "80", "unit": "kg", "reps": "8" },
+          { "label": "I2", "name": "인클라인 벤치", "weight": "80", "unit": "kg", "reps": "8" },
+          { "label": "I3", "name": "인클라인 벤치", "weight": "80", "unit": "kg", "reps": "8" },
+          { "label": "I4", "name": "인클라인 벤치", "weight": "80", "unit": "kg", "reps": "8" }
         ]
       },
       {
         "title": "체스트 서포티드 로우",
-        "meta": "1–3회 여유",
-        "rest": 120,
+        "meta": "머신 · 헤비",
+        "rest": 90,
         "sets": [
-          { "label": "S1", "name": "체스트 서포티드 로우", "weight": "", "unit": "kg", "reps": "8–10" },
-          { "label": "S2", "name": "체스트 서포티드 로우", "weight": "", "unit": "kg", "reps": "8–10" },
-          { "label": "S3", "name": "체스트 서포티드 로우", "weight": "", "unit": "kg", "reps": "8–10" },
-          { "label": "S4", "name": "체스트 서포티드 로우", "weight": "", "unit": "kg", "reps": "8–10" }
+          { "label": "R1", "name": "체스트 서포티드 로우", "weight": "HEAVY", "unit": "kg", "reps": "8–10" },
+          { "label": "R2", "name": "체스트 서포티드 로우", "weight": "HEAVY", "unit": "kg", "reps": "8–10" },
+          { "label": "R3", "name": "체스트 서포티드 로우", "weight": "HEAVY", "unit": "kg", "reps": "8–10" },
+          { "label": "R4", "name": "체스트 서포티드 로우", "weight": "HEAVY", "unit": "kg", "reps": "8–10" }
         ]
       },
       {
-        "title": "시티드 레터럴 레이즈",
-        "meta": "1–3회 여유",
+        "title": "케이블 레터럴",
+        "meta": "어깨 비대",
         "rest": 60,
         "sets": [
-          { "label": "S1", "name": "시티드 레터럴 레이즈", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S2", "name": "시티드 레터럴 레이즈", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S3", "name": "시티드 레터럴 레이즈", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S4", "name": "시티드 레터럴 레이즈", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S5", "name": "시티드 레터럴 레이즈", "weight": "", "unit": "kg", "reps": "12–15" }
+          { "label": "LT1", "name": "케이블 레터럴 레이즈", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "LT2", "name": "케이블 레터럴 레이즈", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "LT3", "name": "케이블 레터럴 레이즈", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "LT4", "name": "케이블 레터럴 레이즈", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "LT5", "name": "케이블 레터럴 레이즈", "weight": "", "unit": "kg", "reps": "12–15" }
         ]
       },
       {
-        "title": "프리처 컬",
-        "meta": "시간이 빠듯하면 삼두 익스텐션과 번갈아 실시",
+        "title": "EZ 컬",
+        "meta": "이두",
         "rest": 60,
         "sets": [
-          { "label": "S1", "name": "프리처 컬", "weight": "", "unit": "kg", "reps": "10–12" },
-          { "label": "S2", "name": "프리처 컬", "weight": "", "unit": "kg", "reps": "10–12" }
+          { "label": "BI1", "name": "EZ 컬", "weight": "", "unit": "kg", "reps": "10–12" },
+          { "label": "BI2", "name": "EZ 컬", "weight": "", "unit": "kg", "reps": "10–12" }
         ]
       },
       {
         "title": "인클라인 덤벨 컬",
-        "meta": "1–3회 여유",
+        "meta": "이두 · 늘어난 위치",
         "rest": 60,
         "sets": [
-          { "label": "S1", "name": "인클라인 덤벨 컬", "weight": "", "unit": "kg", "reps": "10–12" },
-          { "label": "S2", "name": "인클라인 덤벨 컬", "weight": "", "unit": "kg", "reps": "10–12" }
+          { "label": "IC1", "name": "인클라인 덤벨 컬", "weight": "", "unit": "kg", "reps": "10–12" },
+          { "label": "IC2", "name": "인클라인 덤벨 컬", "weight": "", "unit": "kg", "reps": "10–12" }
         ]
       },
       {
-        "title": "시티드 오버헤드 삼두 익스텐션",
-        "meta": "1–3회 여유",
+        "title": "오버헤드 익스텐션",
+        "meta": "삼두 장두 · 늘어난 위치",
         "rest": 60,
         "sets": [
-          { "label": "S1", "name": "오버헤드 익스텐션", "weight": "", "unit": "kg", "reps": "10–12" },
-          { "label": "S2", "name": "오버헤드 익스텐션", "weight": "", "unit": "kg", "reps": "10–12" },
-          { "label": "S3", "name": "오버헤드 익스텐션", "weight": "", "unit": "kg", "reps": "10–12" },
-          { "label": "S4", "name": "오버헤드 익스텐션", "weight": "", "unit": "kg", "reps": "10–12" }
+          { "label": "TR1", "name": "오버헤드 케이블 익스텐션", "weight": "", "unit": "kg", "reps": "10–12" },
+          { "label": "TR2", "name": "오버헤드 케이블 익스텐션", "weight": "", "unit": "kg", "reps": "10–12" },
+          { "label": "TR3", "name": "오버헤드 케이블 익스텐션", "weight": "", "unit": "kg", "reps": "10–12" },
+          { "label": "TR4", "name": "오버헤드 케이블 익스텐션", "weight": "", "unit": "kg", "reps": "10–12" }
         ]
       }
     ]

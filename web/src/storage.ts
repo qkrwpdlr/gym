@@ -27,6 +27,7 @@ export const PROGRAM_KEY = V4 + 'program'
 export const PROGRAM_ARCHIVE_KEY = V4 + 'program-archive'
 export const RECOVERY_KEY = V4 + 'recovery'
 const PERSONAL_ROUTINE_ID = 'routine:powerbuilding-2026-11-30'
+const RESTORED_TUESDAY_ID = 'routine:powerbuilding-2026-12-01-tuesday'
 const PERSONAL_ROUTINE_MIGRATION_KEY = V4 + 'routine-powerbuilding-2026-11-30'
 
 export const MIGRATED_KEY = V4 + 'migrated'
@@ -231,7 +232,7 @@ function newLog(slot: number): SessionLog {
   return {
     schemaVersion: 1,
     date: todayStr(),
-    programId: rec ? recoveryLogId(rec.state) : p ? p.id ?? null : PERSONAL_ROUTINE_ID,
+    programId: rec ? recoveryLogId(rec.state) : p ? p.id ?? null : personalRoutineId(slot),
     week: p ? currentWeek(p) : null,
     daySlot: slot,
     dayTitle: day.title,
@@ -245,10 +246,20 @@ function newLog(slot: number): SessionLog {
   }
 }
 
+function personalRoutineId(slot: number): string {
+  return slot === 2 ? RESTORED_TUESDAY_ID : PERSONAL_ROUTINE_ID
+}
+
+// 화요일의 이전 세트 위치로 저장된 타이머를 새 운동에 붙이지 않는다.
+export function workoutTimerVersion(slot: number): string | undefined {
+  return slot === 2 && !activeRecovery() && !activeProgram() ? RESTORED_TUESDAY_ID : undefined
+}
+
 // 앱은 날짜당 한 세션을 저장한다. 루틴이 바뀐 날에는 좌표가 다른 기존 기록을 보호한다.
 function sharesRoutineWithToday(log: SessionLog): boolean {
   const usePersonalRoutine = !activeRecovery() && !activeProgram()
-  return (log.programId === PERSONAL_ROUTINE_ID) === usePersonalRoutine
+  if (usePersonalRoutine) return log.programId === personalRoutineId(log.daySlot)
+  return log.programId !== PERSONAL_ROUTINE_ID && log.programId !== RESTORED_TUESDAY_ID
 }
 
 export function hasPreviousRoutineLogToday(): boolean {
@@ -386,7 +397,8 @@ function inCurrentContext(l: SessionLog): boolean {
   const rec = activeRecovery()
   if (rec) return l.programId === recoveryLogId(rec.state)
   const p = activeProgram()
-  return l.programId === (p ? p.id ?? null : PERSONAL_ROUTINE_ID)
+  if (p) return l.programId === (p.id ?? null)
+  return l.programId === PERSONAL_ROUTINE_ID || l.programId === RESTORED_TUESDAY_ID
 }
 
 export function startRecovery() {

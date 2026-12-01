@@ -69,6 +69,7 @@ import {
   todayStr,
   weekDoneSlots,
   weekdayKr,
+  workoutTimerVersion,
 } from './storage'
 import type {
   FlatSet,
@@ -857,7 +858,7 @@ function App() {
     const restoreSession = () => {
       if (focusRef.current) return
       const data = JSON.parse(localStorage.getItem(TIMER_KEY) || 'null') as
-        | { mode?: string; slot?: number; sIdx?: number; setIdx?: number; phase?: string; restEndTime?: number; exerciseTimer?: ExerciseTimerState }
+        | { mode?: string; slot?: number; version?: string; sIdx?: number; setIdx?: number; phase?: string; restEndTime?: number; exerciseTimer?: ExerciseTimerState }
         | null
       if (!data || data.mode !== 'session') {
         if (data) localStorage.removeItem(TIMER_KEY)
@@ -865,6 +866,7 @@ function App() {
       }
       const endTime = data.restEndTime ?? 0
       if (typeof data.slot !== 'number' || !Number.isInteger(data.slot) || data.slot < 1 || data.slot > dayDefs().length) return
+      if (data.version !== workoutTimerVersion(data.slot)) return
       const flatSets = buildFlatSets(dayFor(data.slot))
       const at = flatSets.findIndex((f) => f.sIdx === data.sIdx && f.setIdx === data.setIdx)
       if (at < 0) return
@@ -909,6 +911,7 @@ function App() {
       JSON.stringify({
         mode: 'session',
         slot: focus.slot,
+        version: workoutTimerVersion(focus.slot),
         sIdx: cur ? cur.sIdx : null,
         setIdx: cur ? cur.setIdx : null,
         phase: focus.phase,
