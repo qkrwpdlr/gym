@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gym-pwa-ab88bd6448';
+const CACHE_NAME = 'gym-pwa-1a6ded97d9';
 const ASSETS = [
   './',
   './index.html',

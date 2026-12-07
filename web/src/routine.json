@@ -2,84 +2,86 @@
   "day1": {
     "title": "SQUAT + BENCH",
     "day": "MON",
-    "tag": "스쿼트 강도 · 벤치 볼륨",
+    "tag": "HEAVY SQUAT · BENCH VOLUME",
     "color": "#ff2d2d",
     "sections": [
       {
         "title": "워밍업 · 스쿼트",
-        "meta": "빈봉부터 단계적으로 · 오른발을 평소처럼 디딜 수 있는지 확인",
-        "rest": 90,
+        "meta": "폼 확인 · 힘쓰지 말기",
+        "rest": 60,
         "sets": [
-          { "label": "W1", "name": "로우바 스쿼트", "weight": "BAR", "unit": "kg", "reps": "8" },
-          { "label": "W2", "name": "로우바 스쿼트", "weight": "", "unit": "kg", "reps": "5" },
-          { "label": "W3", "name": "로우바 스쿼트", "weight": "", "unit": "kg", "reps": "3" },
-          { "label": "W4", "name": "로우바 스쿼트", "weight": "", "unit": "kg", "reps": "1" }
+          { "label": "W1", "name": "로우바 스쿼트", "weight": "BAR", "unit": "kg", "reps": "10" },
+          { "label": "W2", "name": "로우바 스쿼트", "weight": "60", "unit": "kg", "reps": "5" },
+          { "label": "W3", "name": "로우바 스쿼트", "weight": "100", "unit": "kg", "reps": "3" },
+          { "label": "W4", "name": "로우바 스쿼트", "weight": "130", "unit": "kg", "reps": "2" },
+          { "label": "W5", "name": "로우바 스쿼트", "weight": "150", "unit": "kg", "reps": "1" },
+          { "label": "W6", "name": "로우바 스쿼트", "weight": "170", "unit": "kg", "reps": "1" }
         ]
       },
       {
-        "title": "스쿼트 탑트리플",
-        "meta": "RPE 7 · 최근 편했던 무게 이하 · 다음 날 반응을 모르면 탑세트 건너뛰고 3×5 @6 이하",
+        "title": "스쿼트 탑셋",
+        "meta": "RPE 8 · 절대 실패 X",
         "rest": 300,
         "sets": [
-          { "label": "TOP1", "name": "로우바 스쿼트", "weight": "", "unit": "kg", "reps": "3" }
+          { "label": "TOP", "name": "로우바 스쿼트", "weight": "180", "unit": "kg", "reps": "3" }
         ]
       },
       {
         "title": "스쿼트 백오프",
-        "meta": "RPE 6–7 · 탑트리플 140kg이었다면 120kg 예시 · 첫 세트가 RPE 7을 넘으면 5kg 낮추기",
+        "meta": "바속도 유지",
         "rest": 240,
         "sets": [
-          { "label": "S1", "name": "로우바 스쿼트", "weight": "", "unit": "kg", "reps": "5" },
-          { "label": "S2", "name": "로우바 스쿼트", "weight": "", "unit": "kg", "reps": "5" },
-          { "label": "S3", "name": "로우바 스쿼트", "weight": "", "unit": "kg", "reps": "5" }
+          { "label": "B1", "name": "로우바 스쿼트", "weight": "160", "unit": "kg", "reps": "5" },
+          { "label": "B2", "name": "로우바 스쿼트", "weight": "160", "unit": "kg", "reps": "5" },
+          { "label": "B3", "name": "로우바 스쿼트", "weight": "160", "unit": "kg", "reps": "5" },
+          { "label": "B4", "name": "로우바 스쿼트", "weight": "160", "unit": "kg", "reps": "5" }
         ]
       },
       {
         "title": "벤치프레스",
-        "meta": "RPE 7–8 · RPE 8을 넘기면 남은 세트는 95–97.5kg 기준",
+        "meta": "볼륨 데이",
         "rest": 180,
         "sets": [
-          { "label": "W1", "name": "벤치프레스", "weight": "BAR", "unit": "kg", "reps": "10" },
-          { "label": "W2", "name": "벤치프레스", "weight": "60", "unit": "kg", "reps": "5" },
-          { "label": "W3", "name": "벤치프레스", "weight": "80", "unit": "kg", "reps": "3" },
-          { "label": "S1", "name": "벤치프레스", "weight": "100", "unit": "kg", "reps": "6" },
-          { "label": "S2", "name": "벤치프레스", "weight": "100", "unit": "kg", "reps": "6" },
-          { "label": "S3", "name": "벤치프레스", "weight": "100", "unit": "kg", "reps": "6" },
-          { "label": "S4", "name": "벤치프레스", "weight": "100", "unit": "kg", "reps": "6" },
-          { "label": "S5", "name": "벤치프레스", "weight": "100", "unit": "kg", "reps": "6" }
+          { "label": "W1", "name": "벤치 워밍업", "weight": "60", "unit": "kg", "reps": "5" },
+          { "label": "W2", "name": "벤치 워밍업", "weight": "80", "unit": "kg", "reps": "3" },
+          { "label": "M1", "name": "벤치프레스", "weight": "100", "unit": "kg", "reps": "6" },
+          { "label": "M2", "name": "벤치프레스", "weight": "100", "unit": "kg", "reps": "6" },
+          { "label": "M3", "name": "벤치프레스", "weight": "100", "unit": "kg", "reps": "6" },
+          { "label": "M4", "name": "벤치프레스", "weight": "100", "unit": "kg", "reps": "6" },
+          { "label": "M5", "name": "벤치프레스", "weight": "100", "unit": "kg", "reps": "6" }
         ]
       },
       {
-        "title": "체스트 서포티드 로우",
-        "meta": "1–3회 여유",
-        "rest": 120,
+        "title": "펜들레이 로우",
+        "meta": "폭발적으로",
+        "rest": 150,
         "sets": [
-          { "label": "S1", "name": "체스트 서포티드 로우", "weight": "", "unit": "kg", "reps": "8–10" },
-          { "label": "S2", "name": "체스트 서포티드 로우", "weight": "", "unit": "kg", "reps": "8–10" },
-          { "label": "S3", "name": "체스트 서포티드 로우", "weight": "", "unit": "kg", "reps": "8–10" },
-          { "label": "S4", "name": "체스트 서포티드 로우", "weight": "", "unit": "kg", "reps": "8–10" }
+          { "label": "P1", "name": "펜들레이 로우", "weight": "110", "unit": "kg", "reps": "8" },
+          { "label": "P2", "name": "펜들레이 로우", "weight": "110", "unit": "kg", "reps": "8" },
+          { "label": "P3", "name": "펜들레이 로우", "weight": "110", "unit": "kg", "reps": "8" },
+          { "label": "P4", "name": "펜들레이 로우", "weight": "110", "unit": "kg", "reps": "8" }
         ]
       },
       {
         "title": "레그 익스텐션",
-        "meta": "1–3회 여유",
-        "rest": 90,
+        "meta": "쿼드 마무리",
+        "rest": 60,
         "sets": [
-          { "label": "S1", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S2", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S3", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S4", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" }
+          { "label": "L1", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "L2", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "L3", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "L4", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" }
         ]
       },
       {
         "title": "행잉 레그레이즈",
-        "meta": "바에 오르내릴 때 엄지가 아프면 리버스 크런치로 대체",
+        "meta": "코어",
         "rest": 60,
         "sets": [
-          { "label": "S1", "name": "행잉 레그레이즈", "weight": "", "unit": "", "reps": "12–15" },
-          { "label": "S2", "name": "행잉 레그레이즈", "weight": "", "unit": "", "reps": "12–15" },
-          { "label": "S3", "name": "행잉 레그레이즈", "weight": "", "unit": "", "reps": "12–15" },
-          { "label": "S4", "name": "행잉 레그레이즈", "weight": "", "unit": "", "reps": "12–15" }
+          { "label": "C1", "name": "행잉 레그레이즈", "weight": "", "unit": "", "reps": "15" },
+          { "label": "C2", "name": "행잉 레그레이즈", "weight": "", "unit": "", "reps": "15" },
+          { "label": "C3", "name": "행잉 레그레이즈", "weight": "", "unit": "", "reps": "15" },
+          { "label": "C4", "name": "행잉 레그레이즈", "weight": "", "unit": "", "reps": "15" }
         ]
       }
     ]
@@ -181,60 +183,70 @@
     ]
   },
   "day3": {
-    "title": "LOWER ACCESSORIES",
+    "title": "DEADLIFT",
     "day": "WED",
-    "tag": "하체 보조 · 코어",
+    "tag": "POSTERIOR · 데드 강도",
     "color": "#ffdd00",
     "sections": [
       {
-        "title": "시티드 레그컬",
-        "meta": "1–3회 여유",
-        "rest": 90,
+        "title": "데드 워밍업",
+        "meta": "신경계 자극만",
+        "rest": 120,
         "sets": [
-          { "label": "S1", "name": "햄스트링 컬", "weight": "", "unit": "kg", "reps": "8–12" },
-          { "label": "S2", "name": "햄스트링 컬", "weight": "", "unit": "kg", "reps": "8–12" },
-          { "label": "S3", "name": "햄스트링 컬", "weight": "", "unit": "kg", "reps": "8–12" },
-          { "label": "S4", "name": "햄스트링 컬", "weight": "", "unit": "kg", "reps": "8–12" }
+          { "label": "W1", "name": "데드리프트", "weight": "60", "unit": "kg", "reps": "5" },
+          { "label": "W2", "name": "데드리프트", "weight": "100", "unit": "kg", "reps": "3" },
+          { "label": "W3", "name": "데드리프트", "weight": "140", "unit": "kg", "reps": "2" },
+          { "label": "W4", "name": "데드리프트", "weight": "180", "unit": "kg", "reps": "1" },
+          { "label": "W5", "name": "데드리프트", "weight": "200", "unit": "kg", "reps": "1" }
         ]
       },
       {
-        "title": "머신 힙쓰러스트",
-        "meta": "RPE 7 · 발 세팅부터 엄지에 압박이나 통증이 있으면 건너뛰기",
-        "rest": 90,
+        "title": "데드 탑싱글",
+        "meta": "RPE 8~9 · 허리 컨디션 우선",
+        "rest": 300,
         "sets": [
-          { "label": "S1", "name": "머신 힙쓰러스트", "weight": "", "unit": "kg", "reps": "8–12" },
-          { "label": "S2", "name": "머신 힙쓰러스트", "weight": "", "unit": "kg", "reps": "8–12" },
-          { "label": "S3", "name": "머신 힙쓰러스트", "weight": "", "unit": "kg", "reps": "8–12" }
+          { "label": "TOP", "name": "데드리프트", "weight": "220", "unit": "kg", "reps": "1" }
         ]
       },
       {
-        "title": "레그 익스텐션",
-        "meta": "금요일 포즈 스쿼트에 피로가 남으면 2세트로",
-        "rest": 90,
+        "title": "데드 백오프",
+        "meta": "볼륨 절대 과하게 X",
+        "rest": 240,
         "sets": [
-          { "label": "S1", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S2", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S3", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" }
+          { "label": "B1", "name": "데드리프트", "weight": "190", "unit": "kg", "reps": "3" },
+          { "label": "B2", "name": "데드리프트", "weight": "190", "unit": "kg", "reps": "3" },
+          { "label": "B3", "name": "데드리프트", "weight": "190", "unit": "kg", "reps": "3" }
         ]
       },
       {
-        "title": "시티드 힙 어브덕션",
-        "meta": "1–3회 여유",
+        "title": "스티프 레그 데드",
+        "meta": "후면사슬",
+        "rest": 150,
+        "sets": [
+          { "label": "S1", "name": "스티프 레그 데드", "weight": "120", "unit": "kg", "reps": "8" },
+          { "label": "S2", "name": "스티프 레그 데드", "weight": "125", "unit": "kg", "reps": "8" },
+          { "label": "S3", "name": "스티프 레그 데드", "weight": "130", "unit": "kg", "reps": "8" }
+        ]
+      },
+      {
+        "title": "워킹 런지",
+        "meta": "한쪽씩",
+        "rest": 90,
+        "sets": [
+          { "label": "WL1", "name": "워킹 런지", "weight": "", "unit": "", "reps": "10" },
+          { "label": "WL2", "name": "워킹 런지", "weight": "", "unit": "", "reps": "10" },
+          { "label": "WL3", "name": "워킹 런지", "weight": "", "unit": "", "reps": "10" }
+        ]
+      },
+      {
+        "title": "햄스트링 컬",
+        "meta": "햄 마무리 · 시티드 권장",
         "rest": 60,
         "sets": [
-          { "label": "S1", "name": "시티드 힙 어브덕션", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S2", "name": "시티드 힙 어브덕션", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S3", "name": "시티드 힙 어브덕션", "weight": "", "unit": "kg", "reps": "12–15" }
-        ]
-      },
-      {
-        "title": "데드버그",
-        "meta": "좌우 각각 · 엄지 증상이 가라앉고 가벼운 데드가 편할 때 데드 복귀",
-        "rest": 60,
-        "sets": [
-          { "label": "S1", "name": "데드버그", "weight": "", "unit": "", "reps": "8–10/쪽" },
-          { "label": "S2", "name": "데드버그", "weight": "", "unit": "", "reps": "8–10/쪽" },
-          { "label": "S3", "name": "데드버그", "weight": "", "unit": "", "reps": "8–10/쪽" }
+          { "label": "H1", "name": "햄스트링 컬", "weight": "", "unit": "kg", "reps": "10–12" },
+          { "label": "H2", "name": "햄스트링 컬", "weight": "", "unit": "kg", "reps": "10–12" },
+          { "label": "H3", "name": "햄스트링 컬", "weight": "", "unit": "kg", "reps": "10–12" },
+          { "label": "H4", "name": "햄스트링 컬", "weight": "", "unit": "kg", "reps": "10–12" }
         ]
       }
     ]
@@ -242,12 +254,12 @@
   "day4": {
     "title": "BENCH INTENSITY",
     "day": "THU",
-    "tag": "벤치 강도 · 등",
+    "tag": "UPPER · 벤치 강도 + 파워",
     "color": "#c77dff",
     "sections": [
       {
         "title": "워밍업 · 벤치",
-        "meta": "단계적으로 올리기 · 평소 셋업에서 오른쪽 엄지 통증 확인",
+        "meta": "신경계 자극",
         "rest": 90,
         "sets": [
           { "label": "W1", "name": "벤치 워밍업", "weight": "BAR", "unit": "kg", "reps": "10" },
@@ -260,66 +272,66 @@
       },
       {
         "title": "컴페티션 벤치 탑싱글",
-        "meta": "RPE 7–8 · 최근 130kg이 RPE 8 이하고 다음 날 엄지도 괜찮았다면 130kg",
-        "rest": 300,
+        "meta": "RPE 8~9 · 폼 무너지면 STOP",
+        "rest": 240,
         "sets": [
-          { "label": "TOP1", "name": "컴페티션 벤치", "weight": "125", "unit": "kg", "reps": "1" }
+          { "label": "TOP", "name": "컴페티션 벤치", "weight": "125", "unit": "kg", "reps": "1" }
         ]
       },
       {
-        "title": "벤치프레스 · 5×4",
-        "meta": "백오프 · RPE 8 초과 시 2.5–5kg 감량",
+        "title": "벤치 백오프",
+        "meta": "폭발적으로",
         "rest": 180,
         "sets": [
-          { "label": "S1", "name": "벤치프레스", "weight": "105", "unit": "kg", "reps": "4" },
-          { "label": "S2", "name": "벤치프레스", "weight": "105", "unit": "kg", "reps": "4" },
-          { "label": "S3", "name": "벤치프레스", "weight": "105", "unit": "kg", "reps": "4" },
-          { "label": "S4", "name": "벤치프레스", "weight": "105", "unit": "kg", "reps": "4" },
-          { "label": "S5", "name": "벤치프레스", "weight": "105", "unit": "kg", "reps": "4" }
+          { "label": "B1", "name": "컴페티션 벤치", "weight": "105", "unit": "kg", "reps": "4" },
+          { "label": "B2", "name": "컴페티션 벤치", "weight": "105", "unit": "kg", "reps": "4" },
+          { "label": "B3", "name": "컴페티션 벤치", "weight": "105", "unit": "kg", "reps": "4" },
+          { "label": "B4", "name": "컴페티션 벤치", "weight": "105", "unit": "kg", "reps": "4" },
+          { "label": "B5", "name": "컴페티션 벤치", "weight": "105", "unit": "kg", "reps": "4" }
         ]
       },
       {
         "title": "클로즈그립 벤치",
-        "meta": "RPE 8 초과 시 2.5–5kg 감량",
+        "meta": "삼두 강화",
         "rest": 150,
         "sets": [
-          { "label": "S1", "name": "클로즈그립 벤치", "weight": "95", "unit": "kg", "reps": "6" },
-          { "label": "S2", "name": "클로즈그립 벤치", "weight": "95", "unit": "kg", "reps": "6" },
-          { "label": "S3", "name": "클로즈그립 벤치", "weight": "95", "unit": "kg", "reps": "6" },
-          { "label": "S4", "name": "클로즈그립 벤치", "weight": "95", "unit": "kg", "reps": "6" }
+          { "label": "CG1", "name": "클로즈그립 벤치", "weight": "95", "unit": "kg", "reps": "6" },
+          { "label": "CG2", "name": "클로즈그립 벤치", "weight": "95", "unit": "kg", "reps": "6" },
+          { "label": "CG3", "name": "클로즈그립 벤치", "weight": "95", "unit": "kg", "reps": "6" },
+          { "label": "CG4", "name": "클로즈그립 벤치", "weight": "95", "unit": "kg", "reps": "6" }
         ]
       },
       {
-        "title": "체스트 서포티드 로우",
-        "meta": "1–3회 여유",
+        "title": "바벨 로우",
+        "meta": "등 볼륨",
         "rest": 120,
         "sets": [
-          { "label": "S1", "name": "체스트 서포티드 로우", "weight": "", "unit": "kg", "reps": "8–10" },
-          { "label": "S2", "name": "체스트 서포티드 로우", "weight": "", "unit": "kg", "reps": "8–10" },
-          { "label": "S3", "name": "체스트 서포티드 로우", "weight": "", "unit": "kg", "reps": "8–10" },
-          { "label": "S4", "name": "체스트 서포티드 로우", "weight": "", "unit": "kg", "reps": "8–10" }
+          { "label": "BR1", "name": "바벨 로우", "weight": "105", "unit": "kg", "reps": "8" },
+          { "label": "BR2", "name": "바벨 로우", "weight": "105", "unit": "kg", "reps": "8" },
+          { "label": "BR3", "name": "바벨 로우", "weight": "105", "unit": "kg", "reps": "8" },
+          { "label": "BR4", "name": "바벨 로우", "weight": "105", "unit": "kg", "reps": "8" }
         ]
       },
       {
-        "title": "랫풀다운",
-        "meta": "풀업으로 대체 가능 · 발가락 부담 없이 오르내릴 수 있을 때",
+        "title": "풀업",
+        "meta": "AMRAP · 등 마무리",
         "rest": 120,
         "sets": [
-          { "label": "S1", "name": "랫풀다운", "weight": "", "unit": "kg", "reps": "8–12" },
-          { "label": "S2", "name": "랫풀다운", "weight": "", "unit": "kg", "reps": "8–12" },
-          { "label": "S3", "name": "랫풀다운", "weight": "", "unit": "kg", "reps": "8–12" }
+          { "label": "PU1", "name": "풀업", "weight": "BW", "unit": "", "reps": "AMRAP" },
+          { "label": "PU2", "name": "풀업", "weight": "BW", "unit": "", "reps": "AMRAP" },
+          { "label": "PU3", "name": "풀업", "weight": "BW", "unit": "", "reps": "AMRAP" }
         ]
       },
       {
         "title": "리어델트 머신",
-        "meta": "1–3회 여유",
-        "rest": 60,
+        "meta": "뒷어깨",
+        "rest": 45,
         "sets": [
-          { "label": "S1", "name": "리어델트 머신", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S2", "name": "리어델트 머신", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S3", "name": "리어델트 머신", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S4", "name": "리어델트 머신", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S5", "name": "리어델트 머신", "weight": "", "unit": "kg", "reps": "12–15" }
+          { "label": "RD1", "name": "리어델트 머신", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "RD2", "name": "리어델트 머신", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "RD3", "name": "리어델트 머신", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "RD4", "name": "리어델트 머신", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "RD5", "name": "리어델트 머신", "weight": "", "unit": "kg", "reps": "12–15" }
         ]
       }
     ]
@@ -327,59 +339,130 @@
   "day5": {
     "title": "SQUAT VOLUME",
     "day": "FRI",
-    "tag": "스쿼트 볼륨 · 햄스트링 · 어깨",
+    "tag": "LOWER · 스쿼트 볼륨/테크닉",
     "color": "#00ff88",
     "sections": [
       {
-        "title": "워밍업 · 포즈 스쿼트",
-        "meta": "월요일과 다음 날 엄지가 괜찮았고 오늘 워밍업도 편할 때 진행",
-        "rest": 90,
+        "title": "워밍업",
+        "meta": "관절 풀기 · 마지막은 포즈로",
+        "rest": 60,
         "sets": [
-          { "label": "W1", "name": "포즈 로우바 스쿼트", "weight": "BAR", "unit": "kg", "reps": "8" },
-          { "label": "W2", "name": "포즈 로우바 스쿼트", "weight": "", "unit": "kg", "reps": "5" },
-          { "label": "W3", "name": "포즈 로우바 스쿼트", "weight": "", "unit": "kg", "reps": "3" }
+          { "label": "W1", "name": "스쿼트 워밍업", "weight": "BAR", "unit": "kg", "reps": "10" },
+          { "label": "W2", "name": "스쿼트 워밍업", "weight": "60", "unit": "kg", "reps": "5" },
+          { "label": "W3", "name": "스쿼트 워밍업", "weight": "100", "unit": "kg", "reps": "3" },
+          { "label": "W4", "name": "스쿼트 워밍업", "weight": "130", "unit": "kg", "reps": "2" },
+          { "label": "W5", "name": "포즈 스쿼트 워밍업", "weight": "120", "unit": "kg", "reps": "3" }
         ]
       },
       {
         "title": "포즈 로우바 스쿼트",
-        "meta": "RPE 6–7 · 바텀 2초 · 월 140kg×3이었다면 110–115kg 예시 · 증상 없이 4→5→6세트로",
+        "meta": "바텀 2초 정지 · 5세트째 RPE8 넘으면 컷",
         "rest": 180,
         "sets": [
-          { "label": "S1", "name": "포즈 로우바 스쿼트", "weight": "", "unit": "kg", "reps": "5" },
-          { "label": "S2", "name": "포즈 로우바 스쿼트", "weight": "", "unit": "kg", "reps": "5" },
-          { "label": "S3", "name": "포즈 로우바 스쿼트", "weight": "", "unit": "kg", "reps": "5" },
-          { "label": "S4", "name": "포즈 로우바 스쿼트", "weight": "", "unit": "kg", "reps": "5" }
+          { "label": "M1", "name": "포즈 로우바 스쿼트", "weight": "145", "unit": "kg", "reps": "5" },
+          { "label": "M2", "name": "포즈 로우바 스쿼트", "weight": "145", "unit": "kg", "reps": "5" },
+          { "label": "M3", "name": "포즈 로우바 스쿼트", "weight": "145", "unit": "kg", "reps": "5" },
+          { "label": "M4", "name": "포즈 로우바 스쿼트", "weight": "145", "unit": "kg", "reps": "5" },
+          { "label": "M5", "name": "포즈 로우바 스쿼트", "weight": "145", "unit": "kg", "reps": "5" },
+          { "label": "M6", "name": "포즈 로우바 스쿼트", "weight": "145", "unit": "kg", "reps": "5" }
+        ]
+      },
+      {
+        "title": "레그 프레스",
+        "meta": "머신 · 헤비 · 발 낮고 좁게(쿼드) · 마지막 2세트 RPE9",
+        "rest": 90,
+        "sets": [
+          { "label": "LP1", "name": "레그 프레스", "weight": "HEAVY", "unit": "kg", "reps": "12–15" },
+          { "label": "LP2", "name": "레그 프레스", "weight": "HEAVY", "unit": "kg", "reps": "12–15" },
+          { "label": "LP3", "name": "레그 프레스", "weight": "HEAVY", "unit": "kg", "reps": "12–15" },
+          { "label": "LP4", "name": "레그 프레스", "weight": "HEAVY", "unit": "kg", "reps": "12–15" },
+          { "label": "LP5", "name": "레그 프레스", "weight": "HEAVY", "unit": "kg", "reps": "12–15" }
+        ]
+      },
+      {
+        "title": "카프 레이즈",
+        "meta": "종아리",
+        "rest": 60,
+        "sets": [
+          { "label": "CF1", "name": "카프 레이즈", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "CF2", "name": "카프 레이즈", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "CF3", "name": "카프 레이즈", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "CF4", "name": "카프 레이즈", "weight": "", "unit": "kg", "reps": "12–15" },
+          { "label": "CF5", "name": "카프 레이즈", "weight": "", "unit": "kg", "reps": "12–15" }
+        ]
+      }
+    ]
+  },
+  "day6": {
+    "title": "허리 세이버",
+    "day": "ALT",
+    "chip": "허리",
+    "tag": "LOWER · 척추 무부하 대체",
+    "color": "#ff9500",
+    "sections": [
+      {
+        "title": "워밍업",
+        "meta": "바벨 없음 · 관절만 풀기",
+        "rest": 45,
+        "sets": [
+          { "label": "W1", "name": "레그 프레스 워밍업", "weight": "LIGHT", "unit": "", "reps": "15" },
+          { "label": "W2", "name": "레그 프레스 워밍업", "weight": "LIGHT", "unit": "", "reps": "12" },
+          { "label": "W3", "name": "레그 익스텐션 워밍업", "weight": "", "unit": "", "reps": "15" }
+        ]
+      },
+      {
+        "title": "레그 프레스",
+        "meta": "메인 · 발 낮고 좁게(쿼드) · 핵스쿼트 있으면 2세트 대체",
+        "rest": 90,
+        "sets": [
+          { "label": "LP1", "name": "레그 프레스", "weight": "HEAVY", "unit": "kg", "reps": "12–15" },
+          { "label": "LP2", "name": "레그 프레스", "weight": "HEAVY", "unit": "kg", "reps": "12–15" },
+          { "label": "LP3", "name": "레그 프레스", "weight": "HEAVY", "unit": "kg", "reps": "12–15" },
+          { "label": "LP4", "name": "레그 프레스", "weight": "HEAVY", "unit": "kg", "reps": "12–15" },
+          { "label": "LP5", "name": "레그 프레스", "weight": "HEAVY", "unit": "kg", "reps": "12–15" }
+        ]
+      },
+      {
+        "title": "불가리안 스플릿 스쿼트",
+        "meta": "덤벨 · 한쪽씩 · 상체 세우고",
+        "rest": 90,
+        "sets": [
+          { "label": "BS1", "name": "불가리안 스플릿 스쿼트", "weight": "", "unit": "kg", "reps": "10" },
+          { "label": "BS2", "name": "불가리안 스플릿 스쿼트", "weight": "", "unit": "kg", "reps": "10" },
+          { "label": "BS3", "name": "불가리안 스플릿 스쿼트", "weight": "", "unit": "kg", "reps": "10" }
         ]
       },
       {
         "title": "레그 익스텐션",
-        "meta": "엄지 압박 없이 레그프레스가 가능하면 5×12–15로 대체",
-        "rest": 90,
-        "sets": [
-          { "label": "S1", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S2", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S3", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" },
-          { "label": "S4", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "12–15" }
-        ]
-      },
-      {
-        "title": "시티드 레그컬",
-        "meta": "1–3회 여유",
-        "rest": 90,
-        "sets": [
-          { "label": "S1", "name": "햄스트링 컬", "weight": "", "unit": "kg", "reps": "10–15" },
-          { "label": "S2", "name": "햄스트링 컬", "weight": "", "unit": "kg", "reps": "10–15" },
-          { "label": "S3", "name": "햄스트링 컬", "weight": "", "unit": "kg", "reps": "10–15" }
-        ]
-      },
-      {
-        "title": "시티드 레터럴 레이즈",
-        "meta": "1–3회 여유",
+        "meta": "쿼드 · 척추 완전 무부하",
         "rest": 60,
         "sets": [
-          { "label": "S1", "name": "시티드 레터럴 레이즈", "weight": "", "unit": "kg", "reps": "12–20" },
-          { "label": "S2", "name": "시티드 레터럴 레이즈", "weight": "", "unit": "kg", "reps": "12–20" },
-          { "label": "S3", "name": "시티드 레터럴 레이즈", "weight": "", "unit": "kg", "reps": "12–20" }
+          { "label": "L1", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "15" },
+          { "label": "L2", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "15" },
+          { "label": "L3", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "15" },
+          { "label": "L4", "name": "레그 익스텐션", "weight": "", "unit": "kg", "reps": "15" }
+        ]
+      },
+      {
+        "title": "햄스트링 컬",
+        "meta": "햄 · 스티프레그 금지",
+        "rest": 60,
+        "sets": [
+          { "label": "H1", "name": "햄스트링 컬", "weight": "", "unit": "kg", "reps": "12" },
+          { "label": "H2", "name": "햄스트링 컬", "weight": "", "unit": "kg", "reps": "12" },
+          { "label": "H3", "name": "햄스트링 컬", "weight": "", "unit": "kg", "reps": "12" }
+        ]
+      },
+      {
+        "title": "카프 레이즈",
+        "meta": "종아리",
+        "rest": 60,
+        "sets": [
+          { "label": "CF1", "name": "카프 레이즈", "weight": "", "unit": "kg", "reps": "15" },
+          { "label": "CF2", "name": "카프 레이즈", "weight": "", "unit": "kg", "reps": "15" },
+          { "label": "CF3", "name": "카프 레이즈", "weight": "", "unit": "kg", "reps": "15" },
+          { "label": "CF4", "name": "카프 레이즈", "weight": "", "unit": "kg", "reps": "15" },
+          { "label": "CF5", "name": "카프 레이즈", "weight": "", "unit": "kg", "reps": "15" }
         ]
       }
     ]

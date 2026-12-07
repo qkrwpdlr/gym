@@ -26,8 +26,10 @@ export const DEFAULT_ACCENT = '#ff2d2d'
 export const PROGRAM_KEY = V4 + 'program'
 export const PROGRAM_ARCHIVE_KEY = V4 + 'program-archive'
 export const RECOVERY_KEY = V4 + 'recovery'
-const PERSONAL_ROUTINE_ID = 'routine:powerbuilding-2026-11-30'
+const PERSONAL_ROUTINE_ID = 'routine:powerbuilding-2026-12-07'
+const PREVIOUS_ROUTINE_ID = 'routine:powerbuilding-2026-11-30'
 const RESTORED_TUESDAY_ID = 'routine:powerbuilding-2026-12-01-tuesday'
+const PERSONAL_ROUTINE_IDS: ReadonlySet<string | null> = new Set([PERSONAL_ROUTINE_ID, PREVIOUS_ROUTINE_ID, RESTORED_TUESDAY_ID])
 const PERSONAL_ROUTINE_MIGRATION_KEY = V4 + 'routine-powerbuilding-2026-11-30'
 
 export const MIGRATED_KEY = V4 + 'migrated'
@@ -246,20 +248,21 @@ function newLog(slot: number): SessionLog {
   }
 }
 
+// 화요일은 12-01에 먼저 복원돼 구성이 같으므로 그때의 ID를 이어 쓴다.
 function personalRoutineId(slot: number): string {
   return slot === 2 ? RESTORED_TUESDAY_ID : PERSONAL_ROUTINE_ID
 }
 
-// 화요일의 이전 세트 위치로 저장된 타이머를 새 운동에 붙이지 않는다.
+// 이전 루틴의 세트 위치로 저장된 타이머를 새 운동에 붙이지 않는다.
 export function workoutTimerVersion(slot: number): string | undefined {
-  return slot === 2 && !activeRecovery() && !activeProgram() ? RESTORED_TUESDAY_ID : undefined
+  return !activeRecovery() && !activeProgram() ? personalRoutineId(slot) : undefined
 }
 
 // 앱은 날짜당 한 세션을 저장한다. 루틴이 바뀐 날에는 좌표가 다른 기존 기록을 보호한다.
 function sharesRoutineWithToday(log: SessionLog): boolean {
   const usePersonalRoutine = !activeRecovery() && !activeProgram()
   if (usePersonalRoutine) return log.programId === personalRoutineId(log.daySlot)
-  return log.programId !== PERSONAL_ROUTINE_ID && log.programId !== RESTORED_TUESDAY_ID
+  return !PERSONAL_ROUTINE_IDS.has(log.programId)
 }
 
 export function hasPreviousRoutineLogToday(): boolean {
@@ -398,7 +401,7 @@ function inCurrentContext(l: SessionLog): boolean {
   if (rec) return l.programId === recoveryLogId(rec.state)
   const p = activeProgram()
   if (p) return l.programId === (p.id ?? null)
-  return l.programId === PERSONAL_ROUTINE_ID || l.programId === RESTORED_TUESDAY_ID
+  return PERSONAL_ROUTINE_IDS.has(l.programId)
 }
 
 export function startRecovery() {

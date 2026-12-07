@@ -2099,7 +2099,7 @@ function SettingsView({ onClearProgram, onRecoveryStart, onRecoveryEnd, onImport
         </div>
       ) : (
         <div className="program-card">
-          <div className="pc-name">스트랭스 + 근비대</div>
+          <div className="pc-name">기본 루틴</div>
           <div className="pc-meta">{frequencyText(Object.values(ROUTINE))} 분할 · 진행 중인 블록 없음</div>
         </div>
       )}
